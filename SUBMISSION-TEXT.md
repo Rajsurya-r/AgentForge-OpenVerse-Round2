@@ -16,8 +16,8 @@ Notes for judges: Round 1 score 82. Prototype is fully working offline, no API k
 
 ## Final Links
 
-- **Live Prototype (GitHub Pages — pending push):** https://rajsurya-r.github.io/AgentForge-OpenVerse-Round2/
-- **GitHub Repository (pending creation/push):** https://github.com/Rajsurya-r/AgentForge-OpenVerse-Round2
+- **Live Prototype (GitHub Pages):** https://rajsurya-r.github.io/AgentForge-OpenVerse-Round2/
+- **GitHub Repository:** https://github.com/Rajsurya-r/AgentForge-OpenVerse-Round2
 - **Demo Video (2:56 MP4, Google Drive — Anyone with link Viewer):** https://drive.google.com/file/d/150plHzH1A5gfZTWatkqzs3OsYbx0u0kn/view?usp=drivesdk
 - **Presentation PPTX (10 Slides, Google Drive):** https://docs.google.com/presentation/d/1i3gUwizp2fe9_oXm5D2AMZptkSSg1TM9/edit?usp=drivesdk&ouid=102233809591026602873&rtpof=true&sd=true
 - **Presentation PDF (10 Slides, Google Drive):** https://drive.google.com/file/d/19DItXzJKn7Q4U56gXYsg908HPcJ6kL1f/view?usp=drivesdk
