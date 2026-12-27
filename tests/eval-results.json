@@ -1,0 +1,512 @@
+{
+  "timestamp": "2026-12-27T11:41:41.348Z",
+  "knowledgeGraph": {
+    "nodes": 26,
+    "edges": 53
+  },
+  "unitTests": {
+    "total": 35,
+    "passed": 35,
+    "failed": 0,
+    "passRate": 100
+  },
+  "evaluation": {
+    "total": 12,
+    "passed": 12,
+    "failed": 0,
+    "passRate": 100,
+    "avgTrust": 100,
+    "avgTimeMs": 1.3,
+    "totalIssuesFixed": 0,
+    "suiteTimeMs": 18,
+    "results": [
+      {
+        "id": "E01",
+        "name": "Artisan Bakery Storefront",
+        "prompt": "Build a warm amber bakery website called \"Golden Crust Bakery\" with menu categories, order cart, validated order form, and customer reviews.",
+        "appType": "bakery",
+        "expectedType": "bakery",
+        "features": 6,
+        "retries": 0,
+        "issuesFound": 0,
+        "issuesFixed": 0,
+        "trustScore": 100,
+        "confidence": 1,
+        "syntaxScore": 100,
+        "securityScore": 100,
+        "uxScore": 100,
+        "groundingScore": 100,
+        "timeMs": 1,
+        "decision": "AUTO_SHIP",
+        "status": "PASS",
+        "agentMs": {
+          "planner": 1,
+          "retriever": 1,
+          "generator": 1,
+          "syntax": 1,
+          "security": 1,
+          "ux": 1
+        }
+      },
+      {
+        "id": "E02",
+        "name": "Clinic Appointment Portal",
+        "prompt": "Build a clean teal clinic appointment booking portal called \"CarePulse Clinic\" with doctor roster, time-slot picker, and upcoming visits tracker.",
+        "appType": "clinic",
+        "expectedType": "clinic",
+        "features": 6,
+        "retries": 0,
+        "issuesFound": 0,
+        "issuesFixed": 0,
+        "trustScore": 100,
+        "confidence": 1,
+        "syntaxScore": 100,
+        "securityScore": 100,
+        "uxScore": 100,
+        "groundingScore": 100,
+        "timeMs": 1,
+        "decision": "AUTO_SHIP",
+        "status": "PASS",
+        "agentMs": {
+          "planner": 1,
+          "retriever": 1,
+          "generator": 1,
+          "syntax": 1,
+          "security": 1,
+          "ux": 1
+        }
+      },
+      {
+        "id": "E03",
+        "name": "Developer Portfolio",
+        "prompt": "Create a sleek dark indigo developer portfolio called \"Aarav Menon Studio\" with filterable projects, modal case studies, skills, and contact form.",
+        "appType": "portfolio",
+        "expectedType": "portfolio",
+        "features": 5,
+        "retries": 0,
+        "issuesFound": 0,
+        "issuesFixed": 0,
+        "trustScore": 100,
+        "confidence": 1,
+        "syntaxScore": 100,
+        "securityScore": 100,
+        "uxScore": 100,
+        "groundingScore": 100,
+        "timeMs": 2,
+        "decision": "AUTO_SHIP",
+        "status": "PASS",
+        "agentMs": {
+          "planner": 1,
+          "retriever": 1,
+          "generator": 1,
+          "syntax": 1,
+          "security": 1,
+          "ux": 1
+        }
+      },
+      {
+        "id": "E04",
+        "name": "Personal Expense Tracker",
+        "prompt": "Build a green expense tracker called \"LedgerFlow\" with income/expense form, live category SVG chart, search filter, delete, and CSV export.",
+        "appType": "expense",
+        "expectedType": "expense",
+        "features": 7,
+        "retries": 0,
+        "issuesFound": 0,
+        "issuesFixed": 0,
+        "trustScore": 100,
+        "confidence": 1,
+        "syntaxScore": 100,
+        "securityScore": 100,
+        "uxScore": 100,
+        "groundingScore": 100,
+        "timeMs": 1,
+        "decision": "AUTO_SHIP",
+        "status": "PASS",
+        "agentMs": {
+          "planner": 1,
+          "retriever": 1,
+          "generator": 1,
+          "syntax": 1,
+          "security": 1,
+          "ux": 1
+        }
+      },
+      {
+        "id": "E05",
+        "name": "Specialty Cafe Menu",
+        "prompt": "Create a warm amber specialty coffee cafe menu called \"Roast & Bloom\" with drink categories, search filter, and quick table order list.",
+        "appType": "cafe",
+        "expectedType": "cafe",
+        "features": 7,
+        "retries": 0,
+        "issuesFound": 0,
+        "issuesFixed": 0,
+        "trustScore": 100,
+        "confidence": 1,
+        "syntaxScore": 100,
+        "securityScore": 100,
+        "uxScore": 100,
+        "groundingScore": 100,
+        "timeMs": 2,
+        "decision": "AUTO_SHIP",
+        "status": "PASS",
+        "agentMs": {
+          "planner": 1,
+          "retriever": 1,
+          "generator": 1,
+          "syntax": 1,
+          "security": 1,
+          "ux": 1
+        }
+      },
+      {
+        "id": "E06",
+        "name": "Local Grocery Store",
+        "prompt": "Build a fresh green local grocery store app called \"FreshBasket\" with organic produce aisles, search filter, and add/delete shopping list.",
+        "appType": "grocery",
+        "expectedType": "grocery",
+        "features": 6,
+        "retries": 0,
+        "issuesFound": 0,
+        "issuesFixed": 0,
+        "trustScore": 100,
+        "confidence": 1,
+        "syntaxScore": 100,
+        "securityScore": 100,
+        "uxScore": 100,
+        "groundingScore": 100,
+        "timeMs": 1,
+        "decision": "AUTO_SHIP",
+        "status": "PASS",
+        "agentMs": {
+          "planner": 1,
+          "retriever": 1,
+          "generator": 1,
+          "syntax": 1,
+          "security": 1,
+          "ux": 1
+        }
+      },
+      {
+        "id": "E07",
+        "name": "Restaurant Order Board",
+        "prompt": "Build a rose red restaurant ordering app called \"Spice Route Kitchen\" with dishes by course, filter pills, and order requests.",
+        "appType": "restaurant",
+        "expectedType": "restaurant",
+        "features": 6,
+        "retries": 0,
+        "issuesFound": 0,
+        "issuesFixed": 0,
+        "trustScore": 100,
+        "confidence": 1,
+        "syntaxScore": 100,
+        "securityScore": 100,
+        "uxScore": 100,
+        "groundingScore": 100,
+        "timeMs": 1,
+        "decision": "AUTO_SHIP",
+        "status": "PASS",
+        "agentMs": {
+          "planner": 1,
+          "retriever": 1,
+          "generator": 1,
+          "syntax": 1,
+          "security": 1,
+          "ux": 1
+        }
+      },
+      {
+        "id": "E08",
+        "name": "Fitness Class Studio",
+        "prompt": "Create a purple fitness gym class booking app called \"PulseFit Studio\" with yoga and strength classes, search, and session reservations.",
+        "appType": "fitness",
+        "expectedType": "fitness",
+        "features": 5,
+        "retries": 0,
+        "issuesFound": 0,
+        "issuesFixed": 0,
+        "trustScore": 100,
+        "confidence": 1,
+        "syntaxScore": 100,
+        "securityScore": 100,
+        "uxScore": 100,
+        "groundingScore": 100,
+        "timeMs": 2,
+        "decision": "AUTO_SHIP",
+        "status": "PASS",
+        "agentMs": {
+          "planner": 1,
+          "retriever": 1,
+          "generator": 1,
+          "syntax": 1,
+          "security": 1,
+          "ux": 1
+        }
+      },
+      {
+        "id": "E09",
+        "name": "Tech Event Hub & RSVP",
+        "prompt": "Build a modern violet tech event hub called \"CampusPulse Events\" with keynote schedule, workshop tracks, and RSVP registration form.",
+        "appType": "events",
+        "expectedType": "events",
+        "features": 9,
+        "retries": 0,
+        "issuesFound": 0,
+        "issuesFixed": 0,
+        "trustScore": 100,
+        "confidence": 1,
+        "syntaxScore": 100,
+        "securityScore": 100,
+        "uxScore": 100,
+        "groundingScore": 100,
+        "timeMs": 1,
+        "decision": "AUTO_SHIP",
+        "status": "PASS",
+        "agentMs": {
+          "planner": 1,
+          "retriever": 1,
+          "generator": 1,
+          "syntax": 1,
+          "security": 1,
+          "ux": 1
+        }
+      },
+      {
+        "id": "E10",
+        "name": "Study Task Planner",
+        "prompt": "Build a blue student study task planner called \"FocusBoard\" with priority filters, add/delete checklist, completion toggle, and KPI stats.",
+        "appType": "tasks",
+        "expectedType": "tasks",
+        "features": 4,
+        "retries": 0,
+        "issuesFound": 0,
+        "issuesFixed": 0,
+        "trustScore": 100,
+        "confidence": 1,
+        "syntaxScore": 100,
+        "securityScore": 100,
+        "uxScore": 100,
+        "groundingScore": 100,
+        "timeMs": 1,
+        "decision": "AUTO_SHIP",
+        "status": "PASS",
+        "agentMs": {
+          "planner": 1,
+          "retriever": 1,
+          "generator": 1,
+          "syntax": 1,
+          "security": 1,
+          "ux": 1
+        }
+      },
+      {
+        "id": "E11",
+        "name": "Travel Itinerary Builder",
+        "prompt": "Create an ocean blue travel itinerary planner called \"WanderPlan\" with day-by-day stops, activity categories, and trip budget list.",
+        "appType": "travel",
+        "expectedType": "travel",
+        "features": 6,
+        "retries": 0,
+        "issuesFound": 0,
+        "issuesFixed": 0,
+        "trustScore": 100,
+        "confidence": 1,
+        "syntaxScore": 100,
+        "securityScore": 100,
+        "uxScore": 100,
+        "groundingScore": 100,
+        "timeMs": 1,
+        "decision": "AUTO_SHIP",
+        "status": "PASS",
+        "agentMs": {
+          "planner": 1,
+          "retriever": 1,
+          "generator": 1,
+          "syntax": 1,
+          "security": 1,
+          "ux": 1
+        }
+      },
+      {
+        "id": "E12",
+        "name": "Freelance Invoice Calculator",
+        "prompt": "Build a minimal slate freelance invoice calculator called \"BillCraft\" with hours, rate, live GST calculation, and line-item tracker.",
+        "appType": "invoice",
+        "expectedType": "invoice",
+        "features": 5,
+        "retries": 0,
+        "issuesFound": 0,
+        "issuesFixed": 0,
+        "trustScore": 100,
+        "confidence": 1,
+        "syntaxScore": 100,
+        "securityScore": 100,
+        "uxScore": 100,
+        "groundingScore": 100,
+        "timeMs": 1,
+        "decision": "AUTO_SHIP",
+        "status": "PASS",
+        "agentMs": {
+          "planner": 1,
+          "retriever": 1,
+          "generator": 1,
+          "syntax": 1,
+          "security": 1,
+          "ux": 1
+        }
+      }
+    ]
+  },
+  "selfTest": {
+    "seededIssuesDetected": 3,
+    "trustBeforeRepair": 62,
+    "retriesUsed": 1,
+    "fixesApplied": 3,
+    "trustAfterRepair": 100,
+    "gatedTrustScore": 74,
+    "gatedDecision": "HUMAN_REVIEW"
+  },
+  "cases": [
+    {
+      "name": "Planner parses bakery prompt (type, palette, features, brand)",
+      "status": "PASS"
+    },
+    {
+      "name": "Planner parses clinic prompt (type, palette, features)",
+      "status": "PASS"
+    },
+    {
+      "name": "Planner parses portfolio prompt (type, palette, features)",
+      "status": "PASS"
+    },
+    {
+      "name": "Planner parses expense tracker prompt (type, palette, features)",
+      "status": "PASS"
+    },
+    {
+      "name": "Planner parses arbitrary custom prompt with color & feature keywords",
+      "status": "PASS"
+    },
+    {
+      "name": "Planner handles vague/empty prompt gracefully without throwing",
+      "status": "PASS"
+    },
+    {
+      "name": "KnowledgeGraph retrieves domain node, components, edges, and all 3 guardrails",
+      "status": "PASS"
+    },
+    {
+      "name": "KnowledgeGraph edges reference valid node IDs only",
+      "status": "PASS"
+    },
+    {
+      "name": "Generator creates valid offline interactive app for bakery",
+      "status": "PASS"
+    },
+    {
+      "name": "Generator creates valid offline interactive app for clinic",
+      "status": "PASS"
+    },
+    {
+      "name": "Generator creates valid offline interactive app for portfolio",
+      "status": "PASS"
+    },
+    {
+      "name": "Generator creates valid offline interactive app for expense",
+      "status": "PASS"
+    },
+    {
+      "name": "Verifier catches seeded inline XSS handler (SEC-01)",
+      "status": "PASS"
+    },
+    {
+      "name": "Verifier catches seeded external script src (SEC-02)",
+      "status": "PASS"
+    },
+    {
+      "name": "Verifier catches document.write, eval, javascript: URI, and unescaped innerHTML",
+      "status": "PASS"
+    },
+    {
+      "name": "Verifier catches seeded missing form label (UX-03)",
+      "status": "PASS"
+    },
+    {
+      "name": "Verifier catches seeded unbalanced HTML tag (SYN-04)",
+      "status": "PASS"
+    },
+    {
+      "name": "Verifier catches seeded low WCAG contrast (UX-05)",
+      "status": "PASS"
+    },
+    {
+      "name": "Verifier catches broken inline JS syntax (SYN-06)",
+      "status": "PASS"
+    },
+    {
+      "name": "Pipeline auto-repairs multi-defect (XSS + missing label + external script) within max 3 retries",
+      "status": "PASS"
+    },
+    {
+      "name": "Pipeline auto-repairs unbalanced HTML tag & low contrast cleanly",
+      "status": "PASS"
+    },
+    {
+      "name": "Trust score threshold gates exact 84 -> HUMAN_REVIEW and 85 -> AUTO_SHIP",
+      "status": "PASS"
+    },
+    {
+      "name": "Unresolved critical security issue caps trust <= 62 and blocks shipping",
+      "status": "PASS"
+    },
+    {
+      "name": "Force low-confidence flag triggers Human Review Queue (< 85)",
+      "status": "PASS"
+    },
+    {
+      "name": "Unrepairable syntax error stops at retry cap and triggers HUMAN_REVIEW",
+      "status": "PASS"
+    },
+    {
+      "name": "Syntax highlighter escapes raw HTML tags safely",
+      "status": "PASS"
+    },
+    {
+      "name": "All 12 evaluation prompts PASS with trust >= 85 and zero failures",
+      "status": "PASS"
+    },
+    {
+      "name": "Syntax check passes for js/app.js",
+      "status": "PASS"
+    },
+    {
+      "name": "Syntax check passes for js/graph-viz.js",
+      "status": "PASS"
+    },
+    {
+      "name": "Syntax check passes for js/highlighter.js",
+      "status": "PASS"
+    },
+    {
+      "name": "Syntax check passes for js/knowledge-graph.js",
+      "status": "PASS"
+    },
+    {
+      "name": "Syntax check passes for js/planner.js",
+      "status": "PASS"
+    },
+    {
+      "name": "Syntax check passes for js/generator.js",
+      "status": "PASS"
+    },
+    {
+      "name": "Syntax check passes for js/verifier.js",
+      "status": "PASS"
+    },
+    {
+      "name": "Syntax check passes for js/pipeline.js",
+      "status": "PASS"
+    }
+  ]
+}

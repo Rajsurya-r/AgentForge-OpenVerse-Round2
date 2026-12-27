@@ -1,0 +1,14 @@
+# Temporary build & scratch outputs
+presentation/_slide_imgs/
+presentation/_eval_chart.png
+video/_tmp/
+tests/generated/
+openverse-round2-pack/
+openverse-round2-pack.zip
+FINAL-*.zip
+*.tmp
+_tmp_*
+.DS_Store
+Thumbs.db
+
+.~lock.*
