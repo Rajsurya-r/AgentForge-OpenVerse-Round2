@@ -3,7 +3,7 @@
 [![OpenVerse '26](https://img.shields.io/badge/OpenVerse_'26-Round_2_Finalist-6366f1)](https://github.com/Rajsurya-r/AgentForge-OpenVerse-Round2)
 [![Round 1 Score](https://img.shields.io/badge/Round_1_Score-82%2F100-10b981)](#about-team)
 [![Offline Prototype](https://img.shields.io/badge/Runtime-Offline_%C2%B7_Zero_API_Key-22d3ee)](#live-demo)
-[![Tests](https://img.shields.io/badge/Tests-35%2F35_Pass_(100%25)-10b981)](#evaluation--test-results)
+[![Tests](https://img.shields.io/badge/Tests-56%2F56_Pass_(100%25)-10b981)](#evaluation--test-results)
 
 > **Team:** AgentForge SASTRA · **Leader:** Rajsurya Rajavijayan (R. Raj Surya) · SASTRA University, Thanjavur  
 > **One-line pitch:** Type one plain-English prompt, watch **6 specialized agents** plan, retrieve components via **GraphRAG**, generate a working web app, verify **syntax, security, and UX** with **bounded auto-repair**, score trust (`0–100`), and gate unsafe output behind a **Human Review Queue** below `0.85` confidence.
@@ -32,7 +32,7 @@ Runs **100% client-side** in plain HTML, CSS, and JavaScript — no backend, no 
    - View modes (`Live Preview`, `Generated Code`, `Split View`), viewport switcher (`Desktop`, `Tablet`, `Mobile`), syntax highlighting, `Copy Code`, `Open Preview`, and `Download HTML`.
 5. **Three-Pass Verification & Bounded Auto-Repair (max 3 retries)**
    - **Pass 1 — Syntax (30%):** Doctype, required landmarks, stack-based balanced HTML tag checker, duplicate IDs, and real inline JS parsing via `new Function()`.
-   - **Pass 2 — Security (35%):** Inline DOM `on*` handlers, external `<script src>` / `<iframe>`, `document.write`, `eval` / `new Function`, `javascript:` URIs, `innerHTML` escaping check, CSP meta tag.
+   - **Pass 2 — Security (35%):** Inline DOM `on*` handlers, external `<script src>` / `<iframe>`, `document.write`, `eval` / `new Function`, `javascript:` URIs, `innerHTML` escaping check, raw HTML sinks, network requests, meta refresh, timer strings, remote resources, strict CSP.
    - **Pass 3 — UX & Accessibility (25%):** Mobile viewport, `<html lang>`, explicit `<label>` / `aria-label` on form controls, `alt` text on images, **WCAG 2.1 relative-luminance contrast check (`>= 4.5:1`)**, `<h1>`, responsive `@media` queries.
    - Controlled **defect injection toggle** (`inline XSS`, `missing label`, `unbalanced tag`, `low contrast`, `multi-defect`) lets judges watch auto-repair fix issues in bounded retries inside the trace log.
 6. **Trust Score (`0–100`) & Human Review Queue** — Animated radial gauge, weighted breakdown bars, confidence score (`0.00–1.00`). Scores `< 85` (or any unresolved critical issue) block auto-shipping and open the **Human Review Queue** with **Approve & Ship** and **Reject & Return to Generator**.
@@ -74,11 +74,11 @@ Run the zero-dependency automated suite locally:
 node tests/run-tests.js
 ```
 
-Latest verified run (saved in [`tests/eval-results.json`](tests/eval-results.json)):
+Latest verified run, 29 Dec 2026 (saved in [`tests/eval-results.json`](tests/eval-results.json)):
 
 | Metric | Measured Result |
 |---|---|
-| Automated Unit & Integration Tests | **35 / 35 passed (100%)** |
+| Automated Unit & Integration Tests | **56 / 56 passed (100%)** |
 | 12-Prompt Evaluation Pass Rate | **12 / 12 passed (100%)** |
 | Average Trust Score (12 Prompts) | **100 / 100** |
 | Average End-to-End Pipeline Latency | **1.3 ms** (in-process deterministic JS) |
@@ -87,6 +87,21 @@ Latest verified run (saved in [`tests/eval-results.json`](tests/eval-results.jso
 | Desktop & Mobile Horizontal Overflow Check | `overflow: false` (1440px & mobile) |
 
 Coverage includes: prompt parsing (4 flagship + custom + vague), GraphRAG retrieval & edge integrity, generation & offline purity + JS syntax parsing for all 4 examples, seeded XSS/external-script/dangerous-sink/label/tag/contrast/JS-syntax detection, bounded auto-repair, exact threshold boundary (`84` vs `85`), unresolved critical policy cap, Human Review Queue trigger, syntax highlighter escaping, and full 12-prompt suite.
+
+---
+
+## Trust Gate Evidence
+
+- The trust panel lists all 31 rules, what failed, the matching text where available, what auto-repair fixed, and what is not checked.
+- Copy, download and open-preview stay locked until the gate or a reviewer releases the build. Approval needs a written reason and is blocked while critical issues remain. The preview and code stay visible for review.
+- Nine unsafe samples in `tests/run-tests.js` must be held for review.
+
+## Known Limits
+
+- The agents are rule-based JavaScript. No AI model is called.
+- Apps are built from templates. GraphRAG retrieval is shown and counts toward the grounding score, but it does not yet choose what the templates contain.
+- Verification uses pattern checks, so obfuscated code can get past it. A 100 score means the listed rules passed, not that the app is proven safe.
+- The 12 evaluation prompts were written for these templates.
 
 ---
 

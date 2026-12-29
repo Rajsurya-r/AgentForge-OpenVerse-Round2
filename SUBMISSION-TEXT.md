@@ -23,5 +23,5 @@ Notes for judges: Round 1 score 82. Prototype is fully working offline, no API k
 - **Presentation PDF (10 Slides, Google Drive):** https://drive.google.com/file/d/19DItXzJKn7Q4U56gXYsg908HPcJ6kL1f/view?usp=drivesdk
 - **Google Drive Deliverables Folder:** https://drive.google.com/drive/folders/1co0MMv93I56BC2-ql1ekHClithSz2wdY
 - **Final Package ZIP:** `FINAL-AgentForge-OpenVerse-Round2.zip`
-- **Verified Test Results:** 35/35 unit tests passed (100%) | 12/12 evaluation prompts passed (100%) | Avg Trust: 100/100 | Avg Latency: 1.3 ms | Seeded multi-defect repair: 62 → 100 in 1/3 retry (3 fixes) | Low-confidence gate: 74/100 → `HUMAN_REVIEW`
+- **Verified Test Results:** 56/56 unit tests passed (100%) | 12/12 evaluation prompts passed (100%) | Avg Trust: 100/100 | Avg Latency: 1.3 ms | Seeded multi-defect repair: 62 → 100 in 1/3 retry (3 fixes) | Low-confidence gate: 74/100 → `HUMAN_REVIEW`
 
