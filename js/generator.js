@@ -67,7 +67,7 @@
     }
     .topbar-inner {
       display: flex; align-items: center; justify-content: space-between;
-      gap: 16px; min-height: 64px; flex-wrap: wrap; padding: 8px 0;
+      gap: 16px; min-height: 64px; flex-wrap: wrap; padding-top: 8px; padding-bottom: 8px;
     }
     .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 1.08rem; color: var(--text); text-decoration: none; }
     .brand-mark {
@@ -106,6 +106,7 @@
       cursor: pointer; text-decoration: none; font-family: inherit;
       transition: transform 0.12s ease, background 0.15s ease;
     }
+    @media (max-width: 768px) { .btn, input, select, textarea, nav a { min-height: 44px; } nav a { display: inline-flex; align-items: center; } }
     .btn:active { transform: translateY(1px); }
     .btn-primary { background: var(--accent); color: var(--btn-text); }
     .btn-primary:hover { background: var(--accent-hover); }

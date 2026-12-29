@@ -256,6 +256,24 @@
       issues.push({ id: 'SEC-08', pass: 'security', severity: 'critical', message: 'innerHTML used without escapeHtml() sanitization helper.', fixable: true });
     }
 
+    // 5b. Sinks, network access and remote content that generated apps never need.
+    // Pattern checks only: obfuscated code can still get past them.
+    const block = (id, re, text, message) => {
+      const hit = text.match(re);
+      if (hit) issues.push({ id, pass: 'security', severity: 'critical', message, evidence: hit[0].trim().slice(0, 100), fixable: false });
+    };
+    block('SEC-10', /\.outerHTML\s*\+?=|\.insertAdjacentHTML\s*\(|createContextualFragment\s*\(/, allJs, 'Raw HTML insertion sink.');
+    block('SEC-11', /\.innerHTML\s*\+?=[^;\n]*(?:location\b|document\.(?:URL|cookie|referrer)|window\.name)[^;\n]*/, allJs, 'Page or URL data written into innerHTML.');
+    block('SEC-12', /\bfetch\s*\(|XMLHttpRequest|new\s+WebSocket|sendBeacon\s*\(|new\s+EventSource/, allJs, 'Network request from an offline app.');
+    block('SEC-13', /<meta[^>]+http-equiv\s*=\s*["']?refresh[^>]*>/i, stripped, 'Meta refresh can redirect the visitor.');
+    block('SEC-14', /\bset(?:Timeout|Interval)\s*\(\s*["'`][^\n]*/, allJs, 'String passed to a timer is evaluated as code.');
+    block('SEC-15', /<[a-z][^>]*["'\s\/]on[a-z]+\s*=[^>]*>/i, stripped.replace(/\son[a-z]+\s*=/gi, ' '), 'Inline handler hidden behind a slash or quote.');
+    block('SEC-16', /<(?:img|link|object|embed|source|video|audio|base)\b[^>]*\b(?:src|href|data)\s*=\s*["']?(?:https?:)?\/\/[^>]*>/i, stripped, 'Remote resource in an offline app.');
+    const csp = code.match(/Content-Security-Policy["'][^>]*content\s*=\s*"([^"]*)"/i);
+    if (csp && !/default-src\s+'none'/.test(csp[1])) {
+      issues.push({ id: 'SEC-17', pass: 'security', severity: 'critical', message: "Content-Security-Policy does not start from default-src 'none'.", evidence: csp[1].slice(0, 100), fixable: false });
+    }
+
     // 6. Content-Security-Policy meta tag
     if (!/http-equiv\s*=\s*["']Content-Security-Policy["']/i.test(code)) {
       issues.push({ id: 'SEC-09', pass: 'security', severity: 'minor', message: 'Missing Content-Security-Policy meta tag.', fixable: true });
@@ -269,7 +287,7 @@
       score,
       ok: issues.filter((i) => i.severity === 'critical').length === 0 && score >= 85,
       issues,
-      checksRun: 9,
+      checksRun: 17,
       summary: issues.length ? issues.length + ' security finding(s) detected.' : 'Zero XSS sinks, zero inline handlers, zero external scripts, CSP active.',
       toolCalls: [
         'scan_inline_handlers(found=' + foundHandlers.length + ')',
@@ -351,6 +369,12 @@
       }
     }
 
+    const unnamed = stripped.match(/<button\b(?![^>]*\b(?:aria-label|aria-labelledby|title)\s*=)[^>]*>\s*<\/button>/i);
+    // Buttons filled by script at runtime carry an id; only anonymous empty ones are flagged.
+    if (unnamed && !/\bid\s*=/.test(unnamed[0])) {
+      issues.push({ id: 'UX-08', pass: 'ux', severity: 'critical', message: 'Button has no accessible name.', evidence: unnamed[0], fixable: false });
+    }
+
     // 6. Primary heading & responsive media query
     if (!/<h1\b/i.test(stripped)) {
       issues.push({ id: 'UX-06', pass: 'ux', severity: 'minor', message: 'Missing <h1> page heading.', fixable: true });
@@ -368,7 +392,7 @@
       contrastRatio: ratio,
       ok: issues.filter((i) => i.severity === 'critical').length === 0 && score >= 82,
       issues,
-      checksRun: 7,
+      checksRun: 8,
       summary: issues.length
         ? issues.length + ' UX/accessibility issue(s) found.'
         : 'Labels, viewport, alt text, responsive CSS' + (ratio ? ', contrast ' + ratio + ':1 AA' : '') + ' verified.',
@@ -544,7 +568,7 @@
     // Optional forced low-confidence scenario (for demonstrating Human Review Queue cleanly)
     if (opts.forceLowConfidence) {
       raw = Math.min(raw, 74);
-      blockReason = blockReason || 'Low model confidence flagged for domain-specific compliance review (demo trigger).';
+      blockReason = blockReason || 'Low confidence flagged for domain-specific compliance review (demo trigger).';
     }
 
     const score = Math.max(0, Math.min(100, raw));
@@ -577,7 +601,25 @@
     return { syntax, security, ux, trust, issues };
   }
 
+  // Every rule the gate applies, so a reviewer can see what passed and what was never checked.
+  const RULES = [
+    ['SYN-01', 'Doctype'], ['SYN-02', 'Required page elements'], ['SYN-03', 'Main landmark'], ['SYN-04', 'Balanced tags'], ['SYN-05', 'Unique IDs'], ['SYN-06', 'JavaScript parses'],
+    ['SEC-01', 'Inline event handlers'], ['SEC-02', 'External scripts'], ['SEC-03', 'External frames'], ['SEC-04', 'document.write'], ['SEC-05', 'eval and new Function'], ['SEC-06', 'javascript: links'], ['SEC-07', 'Handlers built in strings'], ['SEC-08', 'innerHTML escaping helper'], ['SEC-09', 'CSP present'],
+    ['SEC-10', 'Raw HTML sinks'], ['SEC-11', 'URL data into innerHTML'], ['SEC-12', 'Network requests'], ['SEC-13', 'Meta refresh'], ['SEC-14', 'Timer strings'], ['SEC-15', 'Disguised handlers'], ['SEC-16', 'Remote resources'], ['SEC-17', 'Strict CSP'],
+    ['UX-01', 'Viewport tag'], ['UX-02', 'Page language'], ['UX-03', 'Form labels'], ['UX-04', 'Image alt text'], ['UX-05', 'Body text contrast'], ['UX-06', 'Page heading'], ['UX-07', 'Media query present'], ['UX-08', 'Button names']
+  ];
+  const NOT_CHECKED = ['Obfuscated or indirect script attacks', 'Whether features behave correctly', 'Contrast of buttons and muted text', 'Screen reader and keyboard use', 'Speed on a real phone'];
+
+  function evidence(issues) {
+    return RULES.map(([id, name]) => {
+      const hit = issues.find((i) => i.id === id || i.id.startsWith(id + '-'));
+      return { id, name, passed: !hit, detail: hit ? hit.message + (hit.evidence ? ' Found: ' + hit.evidence : '') : '' };
+    });
+  }
+
   return {
+    evidence,
+    NOT_CHECKED,
     TRUST_THRESHOLD,
     MAX_RETRIES,
     contrastRatio,

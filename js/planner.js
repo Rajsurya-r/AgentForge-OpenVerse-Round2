@@ -44,8 +44,8 @@
       surfaceAlt: '#1b2640',
       text: '#f1f5f9',
       muted: '#94a3b8',
-      accent: '#6366f1',
-      accentHover: '#4f46e5',
+      accent: '#4f46e5',
+      accentHover: '#4338ca',
       accentSoft: '#1e244d',
       btnText: '#ffffff',
       border: '#273452',
@@ -136,7 +136,7 @@
     { type: 'tasks', label: 'Study & Task Planner', defaultPalette: 'blue', defaultBrand: 'FocusBoard Planner', keywords: ['task', 'todo', 'to-do', 'study', 'planner', 'kanban', 'checklist', 'homework', 'revision', 'productivity'] },
     { type: 'travel', label: 'Travel Itinerary Builder', defaultPalette: 'blue', defaultBrand: 'WanderPlan Studio', keywords: ['travel', 'trip', 'itinerary', 'tour', 'vacation', 'flight', 'hotel', 'destination', 'explore'] },
     { type: 'invoice', label: 'Invoice & Fee Calculator', defaultPalette: 'slate', defaultBrand: 'BillCraft Studio', keywords: ['invoice', 'billing', 'calculator', 'gst', 'estimate', 'quote', 'receipt', 'freelance bill'] },
-    { type: 'library', label: 'Community Library Portal', defaultPalette: 'blue', defaultBrand: 'PageTurn Library', keywords: ['library', 'book', 'books', 'catalog', 'borrow', 'reading', 'author', 'archive'] }
+    { type: 'library', label: 'Community Library Portal', defaultPalette: 'blue', defaultBrand: 'PageTurn Library', keywords: ['library', 'bookstore', 'book store', 'book shop', 'book', 'books', 'catalog', 'borrow', 'reading', 'author', 'archive'] }
   ];
 
   const COLOR_KEYWORDS = [
@@ -185,17 +185,51 @@
     library: ['menu', 'taskList', 'searchFilter', 'metrics', 'localStorage']
   };
 
+  // Words that end a business name: "Anbu Bakery with order form" -> "Anbu Bakery".
+  const NAME_STOP = /\s+(?:with|and|that|which|where|having|featuring|including|using|in|for|to|has|needs?)\b[\s\S]*$/i;
+  // "for College Students" describes an audience, not a business.
+  const NOT_A_NAME = /^(?:my|our|a|an|the|small|local|personal|modern|simple|dark|light|online|college|school|students?|kids|everyone|people|customers|users|beginners)\b/i;
+
+  function cleanName(raw) {
+    let name = String(raw || '')
+      .split(/[,;:!?()\n]|(?<!\b(?:Dr|Mr|Mrs|Ms|St))\./)[0]
+      .replace(NAME_STOP, '')
+      .trim()
+      .slice(0, 32)
+      .trim();
+    // "sweet crumbs" -> "Sweet Crumbs"; names that already use capitals are kept as typed.
+    if (name && name === name.toLowerCase()) {
+      name = name.replace(/(^|\s)(\p{L})/gu, (m, gap, ch) => gap + ch.toUpperCase());
+    }
+    return name;
+  }
+
   function detectBrandName(prompt, fallback) {
-    // Match explicit patterns like "called X", "named X", "for X bakery", quoted brand
-    const quoted = prompt.match(/["']([A-Za-z0-9 &+'-]{3,32})["']/);
+    const text = prompt.replace(/[\u2018\u2019]/g, "'").replace(/[\u201C\u201D]/g, '"');
+    const NAME_CHARS = "[\\p{L}\\p{M}\\p{N} &+.'-]";
+    const quoted =
+      text.match(new RegExp('"(' + NAME_CHARS + '{2,32})"', 'u')) ||
+      text.match(new RegExp("(?<![\\p{L}\\p{N}])'(" + NAME_CHARS + "{2,32}?)'(?![\\p{L}\\p{N}])", 'u'));
     if (quoted) return quoted[1].trim();
-    const called = prompt.match(/\b(?:called|named|brand)\s+([A-Z][A-Za-z0-9 &'-]{2,28})/);
-    if (called) return called[1].replace(/[.,;]+$/, '').trim();
-    const forShop = prompt.match(/\bfor\s+(?:my|our|a|an)?\s*([A-Z][A-Za-z0-9 &'-]{2,26})/);
-    if (forShop && !/^(small|local|personal|modern|simple|dark|light|online|college|student)\b/i.test(forShop[1].trim())) {
-      return forShop[1].replace(/[.,;]+$/, '').trim();
+
+    const called = text.match(/\b(?:called|named|brand(?:\s+name)?(?:\s+is)?)\s+([\p{L}\p{N}][^"<>]*)/iu);
+    if (called) {
+      const name = cleanName(called[1]);
+      if (name.length >= 2) return name;
+    }
+
+    const forShop = text.match(/\b[Ff]or\s+(?:(?:my|our|a|an)\s+)?(\p{Lu}[^"<>]*)/u);
+    if (forShop) {
+      const name = cleanName(forShop[1]);
+      if (name.length >= 2 && !NOT_A_NAME.test(name)) return name;
     }
     return fallback;
+  }
+
+  // Whole-word match (plural allowed), so "tea" no longer matches inside "steam".
+  function hasWord(text, word) {
+    const escaped = word.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/\s+/g, '\\s+');
+    return new RegExp('(?<![a-z0-9])' + escaped + '(?:s|es)?(?![a-z0-9])', 'i').test(text);
   }
 
   function sanitizePrompt(raw) {
@@ -207,7 +241,7 @@
     for (const rule of DOMAIN_RULES) {
       let score = 0;
       for (const kw of rule.keywords) {
-        if (lower.includes(kw)) {
+        if (hasWord(lower, kw)) {
           score += kw.includes(' ') ? 5 : 3;
         }
       }
@@ -251,7 +285,7 @@
     const explicitlyMatched = [];
     for (const feat of FEATURE_KEYWORDS) {
       for (const w of feat.words) {
-        if (lower.includes(w)) {
+        if (hasWord(lower, w)) {
           found.add(feat.id);
           explicitlyMatched.push(feat.id);
           break;

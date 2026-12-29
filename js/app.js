@@ -182,6 +182,8 @@
   // ---- Render Output Preview & Code ----
   function renderOutput(run) {
     const frame = $('preview-frame');
+    // A build with unresolved critical issues is shown without running its scripts.
+    frame.setAttribute('sandbox', run.verification.trust.unresolvedCriticals ? '' : 'allow-scripts allow-forms allow-modals');
     frame.srcdoc = run.html;
     $('preview-url').textContent = 'sandbox://agentforge/' + run.filename;
     $('preview-kb').textContent = run.kb + ' KB';
@@ -215,6 +217,38 @@
     }).join('');
   }
 
+  function renderEvidence(run) {
+    const rows = Verifier.evidence(run.verification.issues);
+    const failed = rows.filter((r) => !r.passed);
+    // Show what auto-repair had to fix, not only the final state.
+    const before = Verifier.evidence(Verifier.runAllPasses(run.initialHtml, 100).issues);
+    before.forEach((b, i) => {
+      if (!b.passed && rows[i].passed) { rows[i].repaired = true; rows[i].detail = 'Before repair: ' + b.detail; }
+    });
+    const repaired = rows.filter((r) => r.repaired);
+    $('evidence-summary').textContent = 'Evidence: ' + (rows.length - failed.length) + ' of ' + rows.length + ' rules passed' + (repaired.length ? ', ' + repaired.length + ' after repair' : '');
+    $('evidence-list').innerHTML = failed.concat(repaired, rows.filter((r) => r.passed && !r.repaired)).map((r) =>
+      '<li class="' + (r.passed ? 'ok' : 'bad') + '"><strong>' + (r.repaired ? 'Repaired' : r.passed ? 'Pass' : 'Fail') + '</strong> ' + esc(r.id + ' ' + r.name) +
+      (r.detail ? '<br><code>' + esc(r.detail) + '</code>' : '') + '</li>').join('');
+    $('evidence-gaps').textContent = 'Not checked: ' + Verifier.NOT_CHECKED.join('; ') + '.';
+    $('evidence').open = failed.length + repaired.length > 0;
+  }
+
+  // Copy, download and open-tab follow the release policy.
+  function updateGateControls() {
+    const open = !isRunning && Pipeline.canExport(currentRun);
+    ['open-tab-btn', 'copy-code-btn', 'download-code-btn'].forEach((id) => {
+      $(id).disabled = !open;
+      $(id).title = open ? '' : 'Locked until the Trust Gate or a reviewer releases this build';
+    });
+    const approvable = !isRunning && Pipeline.canApprove(currentRun);
+    $('approve-ship-btn').disabled = !approvable;
+    $('review-note').disabled = !approvable;
+    $('review-help').textContent = approvable
+      ? 'To approve, give a reason of at least 10 characters. It is saved in the trace.'
+      : 'Approval is blocked while critical issues remain.';
+  }
+
   // ---- Animated Pipeline Execution ----
   async function executePrompt(promptText, opts) {
     if (isRunning) return;
@@ -225,8 +259,18 @@
       return;
     }
 
+    // Ask instead of guessing when the prompt names no kind of app.
+    const unclear = !Planner.plan(prompt).detectedFromKeyword;
+    $('clarify').hidden = !unclear;
+    if (unclear) {
+      $('pipeline-status').textContent = 'Planner needs one detail before building.';
+      $('clarify').querySelector('button').focus();
+      return;
+    }
+
     isRunning = true;
     $('run-btn').disabled = true;
+    updateGateControls();
     $('pipeline-status').textContent = 'Running 6-agent pipeline...';
     updateParsedPreview();
 
@@ -255,8 +299,10 @@
 
     currentRun = result;
     renderTrustReport(result);
+    renderEvidence(result);
     renderOutput(result);
     renderTrace(result);
+    $('review-note').value = '';
 
     $('pipeline-status').textContent =
       'Done in ' + result.totalMs + ' ms · Trust ' + result.verification.trust.score + '/100 · ' +
@@ -265,6 +311,7 @@
 
     isRunning = false;
     $('run-btn').disabled = false;
+    updateGateControls();
     showToast(result.shipStatus === 'SHIPPED'
       ? 'Shipped! Trust score ' + result.verification.trust.score + '/100'
       : 'Held in Human Review Queue (' + result.verification.trust.score + '/100)');
@@ -485,19 +532,31 @@
     if (currentRun) graphViz.highlightRetrieval(currentRun.retrieval, true);
   });
 
+  $('clarify').addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-kind]');
+    if (!btn) return;
+    const box = $('prompt-input');
+    box.value = box.value.trim().replace(/[.\s]+$/, '') + '. Build it as a ' + btn.getAttribute('data-kind') + '.';
+    executePrompt(box.value);
+  });
+
   // Human Review Queue buttons
   $('approve-ship-btn').addEventListener('click', () => {
-    if (!currentRun) return;
-    currentRun.shipStatus = 'HUMAN_APPROVED';
-    currentRun.trace.push(Pipeline.makeEvent('Human Reviewer', 'ship', 'Operator approved low-confidence build for shipping.', { score: currentRun.verification.trust.score }));
+    if (!Pipeline.approveRun(currentRun, $('review-note').value)) {
+      showToast('Write a reason of at least 10 characters to approve.');
+      $('review-note').focus();
+      return;
+    }
     renderTrustReport(currentRun);
     renderTrace(currentRun);
+    updateGateControls();
     showToast('Build manually approved and shipped.');
   });
 
   $('reject-regen-btn').addEventListener('click', () => {
     if (!currentRun) return;
     currentRun.shipStatus = 'REJECTED';
+    updateGateControls();
     currentRun.trace.push(Pipeline.makeEvent('Human Reviewer', 'fail', 'Operator rejected build — returning to Generator without low-confidence flag.', { score: currentRun.verification.trust.score }));
     renderTrustReport(currentRun);
     renderTrace(currentRun);
@@ -518,7 +577,7 @@
   });
 
   $('copy-code-btn').addEventListener('click', async () => {
-    if (!currentRun) return;
+    if (!Pipeline.canExport(currentRun)) return;
     try {
       await navigator.clipboard.writeText(currentRun.html);
       showToast('Copied ' + currentRun.lines + ' lines to clipboard.');
@@ -528,14 +587,19 @@
   });
 
   $('download-code-btn').addEventListener('click', () => {
-    if (!currentRun) return;
+    if (!Pipeline.canExport(currentRun)) return;
     downloadText(currentRun.html, currentRun.filename, 'text/html;charset=utf-8');
     showToast('Downloaded ' + currentRun.filename);
   });
 
   $('open-tab-btn').addEventListener('click', () => {
-    if (!currentRun) return;
-    const blob = new Blob([currentRun.html], { type: 'text/html;charset=utf-8' });
+    if (!Pipeline.canExport(currentRun)) return;
+    // The new tab keeps the app sandboxed, away from this site's origin.
+    const srcdoc = currentRun.html.replace(/&/g, '&amp;').replace(/"/g, '&quot;');
+    const page = '<!DOCTYPE html><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>AgentForge preview</title>' +
+      '<style>html,body{margin:0;height:100%}iframe{border:0;width:100%;height:100%}</style>' +
+      '<iframe sandbox="allow-scripts allow-forms allow-modals" title="Generated app" srcdoc="' + srcdoc + '"></iframe>';
+    const blob = new Blob([page], { type: 'text/html;charset=utf-8' });
     const url = URL.createObjectURL(blob);
     window.open(url, '_blank', 'noopener');
     setTimeout(() => URL.revokeObjectURL(url), 10000);
@@ -604,7 +668,9 @@
   renderPipelineCards(initialRun.agentMetrics);
   graphViz.highlightRetrieval(initialRun.retrieval, false);
   renderTrustReport(initialRun);
+  renderEvidence(initialRun);
   renderOutput(initialRun);
+  updateGateControls();
   renderTrace(initialRun);
   $('pipeline-status').textContent = 'Ready · Live Bakery demo loaded (Trust ' + initialRun.verification.trust.score + '/100)';
 

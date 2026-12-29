@@ -278,7 +278,28 @@
     };
   }
 
+  // ---- Release policy: the only place that decides what may leave the app ----
+  function canExport(run) {
+    return Boolean(run) && (run.shipStatus === 'SHIPPED' || run.shipStatus === 'HUMAN_APPROVED');
+  }
+
+  function canApprove(run) {
+    return Boolean(run) && run.shipStatus === 'AWAITING_HUMAN_REVIEW' &&
+      run.verification.trust.unresolvedCriticals === 0;
+  }
+
+  function approveRun(run, reason) {
+    const note = String(reason || '').trim();
+    if (!canApprove(run) || note.length < 10) return false;
+    run.shipStatus = 'HUMAN_APPROVED';
+    run.trace.push(makeEvent('Human Reviewer', 'ship', 'Approved: ' + note, { score: run.verification.trust.score, reason: note }));
+    return true;
+  }
+
   return {
+    canExport,
+    canApprove,
+    approveRun,
     EXAMPLE_PROMPTS,
     EVAL_PROMPTS,
     runPipeline,

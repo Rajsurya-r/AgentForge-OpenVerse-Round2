@@ -24,7 +24,7 @@
     const svg = el('svg', {
       viewBox: '0 0 960 600',
       class: 'kg-svg',
-      role: 'img',
+      role: 'group',
       'aria-label': 'Interactive Knowledge Graph showing domain, component, pattern, and guardrail nodes'
     });
 
