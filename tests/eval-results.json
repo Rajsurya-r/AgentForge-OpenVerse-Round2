@@ -1,12 +1,12 @@
 {
-  "timestamp": "2026-12-27T11:41:41.348Z",
+  "timestamp": "2026-12-29T08:36:04.061Z",
   "knowledgeGraph": {
     "nodes": 26,
     "edges": 53
   },
   "unitTests": {
-    "total": 35,
-    "passed": 35,
+    "total": 56,
+    "passed": 56,
     "failed": 0,
     "passRate": 100
   },
@@ -16,9 +16,9 @@
     "failed": 0,
     "passRate": 100,
     "avgTrust": 100,
-    "avgTimeMs": 1.3,
+    "avgTimeMs": 2.8,
     "totalIssuesFixed": 0,
-    "suiteTimeMs": 18,
+    "suiteTimeMs": 36,
     "results": [
       {
         "id": "E01",
@@ -36,11 +36,11 @@
         "securityScore": 100,
         "uxScore": 100,
         "groundingScore": 100,
-        "timeMs": 1,
+        "timeMs": 7,
         "decision": "AUTO_SHIP",
         "status": "PASS",
         "agentMs": {
-          "planner": 1,
+          "planner": 5,
           "retriever": 1,
           "generator": 1,
           "syntax": 1,
@@ -54,7 +54,7 @@
         "prompt": "Build a clean teal clinic appointment booking portal called \"CarePulse Clinic\" with doctor roster, time-slot picker, and upcoming visits tracker.",
         "appType": "clinic",
         "expectedType": "clinic",
-        "features": 6,
+        "features": 5,
         "retries": 0,
         "issuesFound": 0,
         "issuesFixed": 0,
@@ -64,7 +64,7 @@
         "securityScore": 100,
         "uxScore": 100,
         "groundingScore": 100,
-        "timeMs": 1,
+        "timeMs": 2,
         "decision": "AUTO_SHIP",
         "status": "PASS",
         "agentMs": {
@@ -92,7 +92,7 @@
         "securityScore": 100,
         "uxScore": 100,
         "groundingScore": 100,
-        "timeMs": 2,
+        "timeMs": 5,
         "decision": "AUTO_SHIP",
         "status": "PASS",
         "agentMs": {
@@ -120,7 +120,7 @@
         "securityScore": 100,
         "uxScore": 100,
         "groundingScore": 100,
-        "timeMs": 1,
+        "timeMs": 2,
         "decision": "AUTO_SHIP",
         "status": "PASS",
         "agentMs": {
@@ -138,7 +138,7 @@
         "prompt": "Create a warm amber specialty coffee cafe menu called \"Roast & Bloom\" with drink categories, search filter, and quick table order list.",
         "appType": "cafe",
         "expectedType": "cafe",
-        "features": 7,
+        "features": 6,
         "retries": 0,
         "issuesFound": 0,
         "issuesFixed": 0,
@@ -176,7 +176,7 @@
         "securityScore": 100,
         "uxScore": 100,
         "groundingScore": 100,
-        "timeMs": 1,
+        "timeMs": 2,
         "decision": "AUTO_SHIP",
         "status": "PASS",
         "agentMs": {
@@ -204,7 +204,7 @@
         "securityScore": 100,
         "uxScore": 100,
         "groundingScore": 100,
-        "timeMs": 1,
+        "timeMs": 2,
         "decision": "AUTO_SHIP",
         "status": "PASS",
         "agentMs": {
@@ -250,7 +250,7 @@
         "prompt": "Build a modern violet tech event hub called \"CampusPulse Events\" with keynote schedule, workshop tracks, and RSVP registration form.",
         "appType": "events",
         "expectedType": "events",
-        "features": 9,
+        "features": 7,
         "retries": 0,
         "issuesFound": 0,
         "issuesFixed": 0,
@@ -260,7 +260,7 @@
         "securityScore": 100,
         "uxScore": 100,
         "groundingScore": 100,
-        "timeMs": 1,
+        "timeMs": 2,
         "decision": "AUTO_SHIP",
         "status": "PASS",
         "agentMs": {
@@ -288,7 +288,7 @@
         "securityScore": 100,
         "uxScore": 100,
         "groundingScore": 100,
-        "timeMs": 1,
+        "timeMs": 2,
         "decision": "AUTO_SHIP",
         "status": "PASS",
         "agentMs": {
@@ -316,7 +316,7 @@
         "securityScore": 100,
         "uxScore": 100,
         "groundingScore": 100,
-        "timeMs": 1,
+        "timeMs": 2,
         "decision": "AUTO_SHIP",
         "status": "PASS",
         "agentMs": {
@@ -334,7 +334,7 @@
         "prompt": "Build a minimal slate freelance invoice calculator called \"BillCraft\" with hours, rate, live GST calculation, and line-item tracker.",
         "appType": "invoice",
         "expectedType": "invoice",
-        "features": 5,
+        "features": 4,
         "retries": 0,
         "issuesFound": 0,
         "issuesFixed": 0,
@@ -344,7 +344,7 @@
         "securityScore": 100,
         "uxScore": 100,
         "groundingScore": 100,
-        "timeMs": 1,
+        "timeMs": 3,
         "decision": "AUTO_SHIP",
         "status": "PASS",
         "agentMs": {
@@ -390,6 +390,38 @@
     },
     {
       "name": "Planner handles vague/empty prompt gracefully without throwing",
+      "status": "PASS"
+    },
+    {
+      "name": "Brand name: Build a bakery website for Priya's Cakes with menu",
+      "status": "PASS"
+    },
+    {
+      "name": "Brand name: bakery website for my shop called sweet crumbs",
+      "status": "PASS"
+    },
+    {
+      "name": "Brand name: A website for a bakery named Anbu Bakery with order form",
+      "status": "PASS"
+    },
+    {
+      "name": "Brand name: Create a clinic booking app for Dr. Kumar",
+      "status": "PASS"
+    },
+    {
+      "name": "Brand name: Make an expense tracker for College Students",
+      "status": "PASS"
+    },
+    {
+      "name": "Brand name: Bakery called “Crumb & Co” with cart",
+      "status": "PASS"
+    },
+    {
+      "name": "Keywords match whole words only (\"steam\" is not \"tea\")",
+      "status": "PASS"
+    },
+    {
+      "name": "Generated app stays valid when the name has an apostrophe",
       "status": "PASS"
     },
     {
@@ -458,6 +490,58 @@
     },
     {
       "name": "Unresolved critical security issue caps trust <= 62 and blocks shipping",
+      "status": "PASS"
+    },
+    {
+      "name": "Held build cannot be exported; approval needs a reason",
+      "status": "PASS"
+    },
+    {
+      "name": "Critical issues block approval and export",
+      "status": "PASS"
+    },
+    {
+      "name": "Held for review: outerHTML",
+      "status": "PASS"
+    },
+    {
+      "name": "Held for review: insertAdjacentHTML",
+      "status": "PASS"
+    },
+    {
+      "name": "Held for review: raw innerHTML beside textContent",
+      "status": "PASS"
+    },
+    {
+      "name": "Held for review: fetch exfiltration",
+      "status": "PASS"
+    },
+    {
+      "name": "Held for review: meta refresh",
+      "status": "PASS"
+    },
+    {
+      "name": "Held for review: string setTimeout",
+      "status": "PASS"
+    },
+    {
+      "name": "Held for review: slash handler",
+      "status": "PASS"
+    },
+    {
+      "name": "Held for review: remote image",
+      "status": "PASS"
+    },
+    {
+      "name": "Held for review: unnamed button",
+      "status": "PASS"
+    },
+    {
+      "name": "The clean test page itself passes (no false alarm)",
+      "status": "PASS"
+    },
+    {
+      "name": "Evidence lists every rule and marks the failing one with its proof",
       "status": "PASS"
     },
     {
