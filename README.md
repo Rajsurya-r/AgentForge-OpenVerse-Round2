@@ -121,3 +121,26 @@ Coverage includes: prompt parsing (4 flagship + custom + vague), GraphRAG retrie
 - **Round 1 Score:** 82 / 100 (Selected / Finalist)
 
 **Honest AI-Assisted Development Note:** This Round 2 prototype was built using AI-assisted development (Antigravity / Gemini). Rajsurya Rajavijayan designed the trust-first architecture, 6-agent specifications, verification rules, trust-gate thresholds, evaluation scenarios, and testing workflow, and iterated on the prototype. We do not claim the code was hand-written from scratch without AI tooling; every technical claim is backed by runnable automated tests and transparent artifacts.
+
+## Benchmark Before / After (Round 3 prep)
+
+| Check | Before | After |
+|---|---|---|
+| Unit tests | 35/35 | 56/56 |
+| Evaluation | 12/12 | 12/12 |
+| Security rules | SEC01-SEC09 | SEC01-SEC17 |
+| UX rules | UX01-UX07 | UX01-UX08 |
+| Evidence rules | not listed | 31/31 listed |
+| Vague prompt | guessed template | clarification card |
+| Held export | could export | locked until approve |
+| Approve | one click | reason 10+ chars, no criticals |
+
+Deck note: if deck numbers differ (tests/rules), this README and live Evidence panel are the source of truth: 56 tests, 31 rules, 12/12 eval.
+
+## Demo / Q&A Notes
+
+1. Bakery example -> AUTO-SHIPPED, Evidence 31/31, Mobile preview, Download HTML.
+2. Type asdfgh -> clarification card, pick Bakery.
+3. Low-confidence on -> HELD 74/100, exports locked, short reason blocked, valid reason approves.
+4. Q: Is an LLM called? A: No, deterministic templates; GraphRAG shown/grounding, does not choose contents.
+5. Q: Can patterns be bypassed? A: Yes, obfuscation is a known limit; 100 means listed rules passed.
